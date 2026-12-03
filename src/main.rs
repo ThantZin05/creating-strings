@@ -124,35 +124,62 @@ where
     measurements[measurements.len() / 2]
 }
 
+
 fn run_benchmark() {
-    let input = "abcdefgh";
     let repetitions = 7;
 
-    // Check that both algorithms produce the same result before timing them.
-    let recursive_result = permute_recursive(input);
-    let iterative_result = permute_iterative(input);
-    assert_eq!(recursive_result, iterative_result);
-    let permutation_count = recursive_result.len();
-    drop(recursive_result);
-    drop(iterative_result);
-
-    let recursive_time = median_time(|| permute_recursive(input), repetitions);
-    let iterative_time = median_time(|| permute_iterative(input), repetitions);
-
     println!("Creating Strings benchmark");
-    println!("Input: {}", input);
-    println!("Distinct permutations: {}", permutation_count);
     println!("Measurements per algorithm: {}", repetitions);
     println!("Reported measurement: median of {} runs", repetitions);
-    println!(
-        "Recursive backtracking: {:.3} ms",
-        recursive_time.as_secs_f64() * 1_000.0
-    );
-    println!(
-        "Iterative next permutation: {:.3} ms",
-        iterative_time.as_secs_f64() * 1_000.0
-    );
+    println!();
+
+    for test_number in 1..=6 {
+        let filename = format!("tests/inout/{}.in", test_number);
+
+        let input = match std::fs::read_to_string(&filename) {
+            Ok(content) => content.trim().to_string(),
+            Err(error) => {
+                eprintln!("Could not read {}: {}", filename, error);
+                continue;
+            }
+        };
+
+        // Verify that both algorithms produce identical results.
+        let recursive_result = permute_recursive(&input);
+        let iterative_result = permute_iterative(&input);
+
+        assert_eq!(
+            recursive_result,
+            iterative_result,
+            "Algorithms disagree on test case {}",
+            test_number
+        );
+
+        let permutation_count = recursive_result.len();
+
+        drop(recursive_result);
+        drop(iterative_result);
+
+        // Benchmark both algorithms on the same input.
+        let recursive_time =
+            median_time(|| permute_recursive(&input), repetitions);
+
+        let iterative_time =
+            median_time(|| permute_iterative(&input), repetitions);
+
+        let recursive_ms = recursive_time.as_secs_f64() * 1_000.0;
+        let iterative_ms = iterative_time.as_secs_f64() * 1_000.0;
+
+        println!("Test case: {}", test_number);
+        println!("Input: {}", input);
+        println!("Input length: {}", input.chars().count());
+        println!("Distinct permutations: {}", permutation_count);
+        println!("Recursive backtracking: {:.3} ms", recursive_ms);
+        println!("Iterative next permutation: {:.3} ms", iterative_ms);
+        println!();
+    }
 }
+
 
 // ------------------------------------------------------------
 // Main: normal CSES execution, or benchmark mode

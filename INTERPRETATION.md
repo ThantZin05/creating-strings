@@ -101,21 +101,59 @@ store all generated results.
 
 ## 5. Benchmark Results
 
-I tested both algorithms using the input `abcdefgh`, which produces 40,320 distinct permutations.
+I tested both algorithms using all six official CSES test inputs provided in the template.
 
-Each algorithm was measured seven times after one warm-up run. I used the median execution time to compare their performance.
+Each algorithm was measured seven times for every test case, after one warm-up run. I used the median execution time to reduce the effect of temporary variations in execution time.
 
-Algorithm | Median execution time |
+The benchmark results were:
 
-Recursive backtracking | 3.427 ms |
-Iterative next permutation | 2.763 ms |
+**Test case 1**
+- Input: `abc`
+- Distinct permutations: 6
+- Recursive backtracking: 0.001 ms
+- Iterative next permutation: 0.000 ms
 
-The iterative algorithm was approximately 16.8% faster than the recursive algorithm in my benchmark.
+**Test case 2**
+- Input: `aybabtu`
+- Distinct permutations: 1,260
+- Recursive backtracking: 0.064 ms
+- Iterative next permutation: 0.057 ms
 
-One possible reason is that the iterative approach avoids recursive function calls and directly modifies the character array using swaps and reversals.
+**Test case 3**
+- Input: `aaaaaaaa`
+- Distinct permutations: 1
+- Recursive backtracking: 0.000 ms
+- Iterative next permutation: 0.000 ms
 
-However, these results are based on one input and my machine, so the performance difference may change with other inputs or systems.
+**Test case 4**
+- Input: `abcdefgh`
+- Distinct permutations: 40,320
+- Recursive backtracking: 3.880 ms
+- Iterative next permutation: 3.180 ms
 
+**Test case 5**
+- Input: `abz`
+- Distinct permutations: 6
+- Recursive backtracking: 0.000 ms
+- Iterative next permutation: 0.000 ms
+
+**Test case 6**
+- Input: `a`
+- Distinct permutations: 1
+- Recursive backtracking: 0.000 ms
+- Iterative next permutation: 0.000 ms
+
+The results show that the iterative algorithm was faster in the two test cases where the execution times were measurable at the displayed precision. 
+In the largest test case, containing 40,320 distinct permutations, the iterative algorithm took 3.180 ms compared with 3.880 ms for recursive backtracking.
+
+One possible reason for this difference is that the iterative approach avoids recursive function calls and generates the next permutation by modifying 
+the character array through swaps and reversals.
+
+For the smaller test cases, the execution times were too short to show a meaningful difference at three decimal places. A displayed value of 0.000 ms does not mean 
+that execution took no time.
+
+These results depend on the input and the hardware used for testing. They should therefore be treated as measurements from my machine rather 
+than universal performance results.
 
 
 
