@@ -17,12 +17,7 @@ fn permute_recursive(input: &str) -> Vec<String> {
     results
 }
 
-fn backtrack(
-    chars: &[char],
-    used: &mut [bool],
-    current: &mut String,
-    results: &mut Vec<String>,
-) {
+fn backtrack(chars: &[char], used: &mut [bool], current: &mut String, results: &mut Vec<String>) {
     // All characters have been chosen: save one complete permutation.
     if current.len() == chars.len() {
         results.push(current.clone());
@@ -101,7 +96,7 @@ fn next_permutation(chars: &mut [char]) -> bool {
 }
 
 // ------------------------------------------------------------
-// Benchmark: run with `cargo run --release -- --benchmark`
+// Benchmark
 // ------------------------------------------------------------
 
 fn median_time<F>(mut algorithm: F, repetitions: usize) -> Duration
@@ -123,7 +118,6 @@ where
     measurements.sort_unstable();
     measurements[measurements.len() / 2]
 }
-
 
 fn run_benchmark() {
     let repetitions = 7;
@@ -149,8 +143,7 @@ fn run_benchmark() {
         let iterative_result = permute_iterative(&input);
 
         assert_eq!(
-            recursive_result,
-            iterative_result,
+            recursive_result, iterative_result,
             "Algorithms disagree on test case {}",
             test_number
         );
@@ -161,11 +154,9 @@ fn run_benchmark() {
         drop(iterative_result);
 
         // Benchmark both algorithms on the same input.
-        let recursive_time =
-            median_time(|| permute_recursive(&input), repetitions);
+        let recursive_time = median_time(|| permute_recursive(&input), repetitions);
 
-        let iterative_time =
-            median_time(|| permute_iterative(&input), repetitions);
+        let iterative_time = median_time(|| permute_iterative(&input), repetitions);
 
         let recursive_ms = recursive_time.as_secs_f64() * 1_000.0;
         let iterative_ms = iterative_time.as_secs_f64() * 1_000.0;
@@ -180,10 +171,11 @@ fn run_benchmark() {
     }
 }
 
-
 // ------------------------------------------------------------
 // Main: normal CSES execution, or benchmark mode
 // ------------------------------------------------------------
+
+//// CSES submission: https://cses.fi/problemset/result/19507650/
 
 fn main() {
     if std::env::args().any(|arg| arg == "--benchmark") {
@@ -213,11 +205,7 @@ mod tests {
 
     #[test]
     fn aab_has_three_expected_permutations() {
-        let expected = vec![
-            "aab".to_string(),
-            "aba".to_string(),
-            "baa".to_string(),
-        ];
+        let expected = vec!["aab".to_string(), "aba".to_string(), "baa".to_string()];
 
         assert_eq!(permute_recursive("aab"), expected);
         assert_eq!(permute_iterative("aab"), expected);
@@ -257,4 +245,3 @@ mod tests {
         );
     }
 }
-
